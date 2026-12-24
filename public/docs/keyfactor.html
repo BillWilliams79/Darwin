@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Keyfactor, Inc. — Company Research (req #4280)</title>
+<!--
+  Keyfactor company research, visualized (req #4280). Self-contained: inline SVG, no external assets.
+  Data source: memory/research-keyfactor.md; proof points: memory/research-keyfactor-evidence.md (req #4282). Design: memory/html-doc-design.md.
+-->
+<style>
+  :root {
+    --bg:        #0a1929;
+    --bg2:       #0c1d34;
+    --panel-a:   #19324e;
+    --panel-b:   #0c1d34;
+    --accent:    #5fa3d4;
+    --accent-lo: #4a8fc7;
+    --line:      #8ecae6;
+    --title:     #ffffff;
+    --body:      #cfe4f7;
+    --dim:       #9bbcd6;
+    --section:   #7bb8de;
+    --sep:       rgba(74,143,199,0.55);
+    --hair:      rgba(94,163,212,0.22);
+    --mono:      "Consolas","Menlo","SFMono-Regular",monospace;
+    --sans:      "Calibri","Segoe UI",system-ui,Arial,sans-serif;
+    /* dot / status semantics — mirrors midnight palette + starColors.js */
+    --dot-green:   #2dd4bf;
+    --dot-red:     #f87171;
+    --dot-yellow:  #ffd166;
+    --dot-gray:    #5b7387;
+    --dot-cust:    #3b82f6;
+    --gold:        #fbbf24;
+    --silver:      #d4d4d8;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(1200px 600px at 20% -10%, #12263f 0%, transparent 60%),
+      var(--bg);
+    color: var(--body);
+    font-family: var(--sans);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 940px; margin: 0 auto; padding: 0 24px 96px; }
+
+  /* ---- Header ---- */
+  header.masthead {
+    padding: 56px 0 28px;
+    border-bottom: 1px solid var(--hair);
+    margin-bottom: 8px;
+  }
+  .eyebrow {
+    font-size: 12px; letter-spacing: .22em; text-transform: uppercase;
+    color: var(--accent); font-weight: 700; margin: 0 0 10px;
+  }
+  h1 {
+    font-size: 34px; line-height: 1.15; font-weight: 700;
+    color: var(--title); margin: 0 0 12px; letter-spacing: -.01em;
+  }
+  .lede { font-size: 16px; color: var(--dim); max-width: 62ch; margin: 0; }
+
+  /* ---- Identity tuple ---- */
+  .tuple {
+    display: flex; flex-wrap: wrap; gap: 10px; margin: 28px 0 4px;
+    font-family: var(--mono);
+  }
+  .seg {
+    flex: 1 1 150px; min-width: 140px;
+    border: 1px solid var(--hair); border-radius: 10px;
+    background: linear-gradient(160deg, var(--panel-a), var(--panel-b));
+    padding: 14px 16px;
+  }
+  .seg .big { font-size: 26px; font-weight: 700; color: var(--title); }
+  .seg .k   { font-size: 12px; letter-spacing: .04em; color: var(--accent); margin-top: 4px; font-family: var(--sans); font-weight: 700; }
+  .seg .d   { font-size: 12.5px; color: var(--dim); margin-top: 2px; font-family: var(--sans); }
+  .seg.major .big { color: #a9d4f5; }
+  .seg.minor .big { color: #8ecae6; }
+  .seg.build .big { color: var(--dot-green); }
+  .seg.branch .big{ color: var(--gold); }
+
+  /* ---- Sections / cards ---- */
+  section { margin-top: 40px; }
+  .sec-head { display: flex; align-items: baseline; gap: 12px; margin: 0 0 14px; }
+  .sec-num {
+    font-family: var(--mono); font-size: 13px; color: var(--accent);
+    border: 1px solid var(--hair); border-radius: 6px; padding: 2px 8px; font-weight: 700;
+  }
+  h2 { font-size: 21px; color: var(--title); font-weight: 700; margin: 0; letter-spacing: -.01em; }
+  .sub { color: var(--dim); font-size: 14.5px; margin: -6px 0 14px; }
+
+  .card {
+    border: 1px solid var(--hair); border-radius: 12px;
+    background: linear-gradient(165deg, var(--panel-a), var(--panel-b));
+    padding: 20px 22px; margin: 14px 0;
+  }
+  .card > h3 {
+    font-size: 15px; color: var(--title); font-weight: 700; margin: 0 0 8px;
+    padding-bottom: 8px; border-bottom: 1px solid var(--sep);
+  }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 680px){ .cols { grid-template-columns: 1fr; } }
+  p { margin: 8px 0; }
+  code, .mono { font-family: var(--mono); font-size: .92em; color: #bfe3ff; }
+  .mono-chip {
+    font-family: var(--mono); background: rgba(94,163,212,0.12);
+    border: 1px solid var(--hair); border-radius: 5px; padding: 1px 6px; color: #cbeaff; white-space: nowrap;
+  }
+  strong { color: #eaf4ff; }
+  .accent { color: var(--accent); }
+
+  /* ---- Tables ---- */
+  .tbl-wrap { overflow-x: auto; margin: 6px 0; border-radius: 10px; border: 1px solid var(--hair); }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 460px; }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--hair); vertical-align: top; }
+  thead th { background: rgba(94,163,212,0.10); color: var(--section); font-weight: 700; letter-spacing: .02em; }
+  tbody tr:last-child td { border-bottom: none; }
+  td.mid, th.mid { text-align: center; }
+  .yes { color: var(--dot-green); font-weight: 700; }
+  .no  { color: #6c8299; }
+
+  /* ---- Callout ---- */
+  .callout {
+    border-left: 3px solid var(--accent);
+    background: rgba(94,163,212,0.07);
+    border-radius: 0 10px 10px 0; padding: 12px 16px; margin: 14px 0;
+    font-size: 14px; color: var(--body);
+  }
+  .callout .lbl { color: var(--accent); font-weight: 700; letter-spacing: .04em; font-size: 12px; text-transform: uppercase; display:block; margin-bottom: 3px; }
+
+  /* ---- Legend swatches ---- */
+  .legend { display: flex; flex-wrap: wrap; gap: 10px 18px; margin: 4px 0; }
+  .lg { display: flex; align-items: center; gap: 9px; font-size: 13.5px; }
+  .swatch { width: 15px; height: 15px; border-radius: 50%; border: 2px solid; flex: 0 0 auto; }
+  .star { width: 16px; height: 16px; flex: 0 0 auto; }
+
+  figure { margin: 8px 0 4px; }
+  .figbox {
+    border: 1px solid var(--hair); border-radius: 12px; overflow-x: auto;
+    background: repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(94,163,212,0.05) 39px, rgba(94,163,212,0.05) 40px), var(--bg2);
+    padding: 8px;
+  }
+  figure svg { display: block; }
+  figcaption { color: var(--dim); font-size: 12.5px; margin-top: 8px; text-align: center; }
+  .svg-name { font-family: var(--sans); font-weight: 600; }
+  .svg-ver  { font-family: var(--mono); }
+
+  footer {
+    margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--hair);
+    color: var(--dim); font-size: 13px;
+  }
+  footer a { color: var(--accent); }
+  .kbd { font-family: var(--mono); color: #bfe3ff; }
+  ul.tight { margin: 8px 0; padding-left: 20px; }
+  ul.tight li { margin: 5px 0; }
+</style>
+<style>
+  .y { color: var(--dot-green); font-weight: 700; text-align:center; }
+  .p { color: var(--dot-yellow); font-weight: 700; text-align:center; }
+  .n { color: #6c8299; text-align:center; }
+  td.y a, td.p a, td.n a { color: inherit; text-decoration: none; display: block; }
+  td.y a:hover, td.p a:hover, td.n a:hover { text-decoration: underline; }
+  td.sc a::after { content: "°"; }
+  .src a, .sub a, li a { color: var(--accent); }
+  tr.kf td { background: rgba(45,212,191,0.07); }
+  .src { font-size: 12px; color: var(--dim); }
+  .tag { font-family: var(--mono); font-size: 11px; border:1px solid var(--hair); border-radius:4px; padding:0 5px; color: var(--dim); white-space:nowrap; }
+  .tag.v { color: var(--dot-yellow); border-color: rgba(255,209,102,.4); }
+  .tag.i { color: var(--dot-green); border-color: rgba(45,212,191,.4); }
+  svg text { font-family: "Calibri","Segoe UI",system-ui,Arial,sans-serif; }
+  svg .lbl { fill:#cfe4f7; font-size:12px; }
+  svg .dim { fill:#9bbcd6; font-size:11px; }
+  svg .ttl { fill:#ffffff; font-size:13px; font-weight:700; }
+  svg .num { fill:#cbeaff; font-family:"Consolas","Menlo",monospace; font-size:11px; }
+  svg .box { fill:#102a43; stroke:#5fa3d4; stroke-width:1.2; rx:8; }
+  svg .box2 { fill:#0f2236; stroke:rgba(94,163,212,.45); stroke-width:1; }
+  svg .ax { stroke:#5b7387; stroke-width:1; }
+  svg .grid { stroke:rgba(94,163,212,.15); stroke-width:1; }
+  .cols > .card { min-width: 0; }
+  .card > svg { max-width: 100%; height: auto; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <p class="eyebrow">Darwin · Company Research · req #4280</p>
+    <h1>Keyfactor, Inc. — the company, its products and its value</h1>
+    <p class="lede">A Cleveland PKI consultancy founded in 2001 that became a machine-identity software platform:
+    it discovers, issues, deploys, renews and replaces the certificates and keys that every server, container,
+    device and signed binary depends on. This page shows the research visually. The sources behind every number are in
+    <span class="kbd">memory/research-keyfactor.md</span>, and the supporting words for the map and the main claims in
+    <span class="kbd">memory/research-keyfactor-evidence.md</span>.</p>
+
+    <div class="tuple" role="img" aria-label="Keyfactor at a glance">
+      <div class="seg major"><div class="big">2001</div><div class="k">Founded</div><div class="d">as Certified Security Solutions; Keyfactor since 2018</div></div>
+      <div class="seg minor"><div class="big">619</div><div class="k">On LinkedIn</div><div class="d">public company page, 2026-12-22</div></div>
+      <div class="seg build"><div class="big">$200M+</div><div class="k">ARR</div><div class="d">passed at the start of Q3 2026; ~$7M in 2019</div></div>
+      <div class="seg branch"><div class="big">≥ $1.2B</div><div class="k">Disclosed rounds (sum)</div><div class="d">$9M + $77M + $125M + $1B+; Sixth Street amount undisclosed</div></div>
+    </div>
+    <p class="sub" style="margin-top:14px">Tags used below: <span class="tag i">independent</span> an analyst's or journalist's own
+      publication · <span class="tag v">vendor claim</span> Keyfactor's own number, not independently verified.
+      Research date 2026-12-22/23.</p>
+  </header>
+
+  <!-- 01 TIMELINE -->
+  <section>
+    <div class="sec-head"><span class="sec-num">01</span><h2>Twenty-five years in one line</h2></div>
+    <p class="sub">The axis is compressed before 2018: the consultancy years were quiet, and almost everything happened after the rebrand.</p>
+    <figure>
+      <div class="figbox">
+        <svg width="880" height="240" viewBox="0 0 880 240" role="img" aria-label="Keyfactor timeline 2001 to 2026">
+          <line x1="30" y1="120" x2="860" y2="120" stroke="#8ecae6" stroke-width="2"/>
+          <line x1="200" y1="112" x2="200" y2="128" stroke="#5b7387" stroke-dasharray="2 2"/>
+          <text x="100" y="106" class="dim" text-anchor="middle">2001 – 2017 compressed</text>
+          <g class="num" text-anchor="middle">
+            <text x="200" y="138">2018</text><text x="344" y="138">2020</text><text x="488" y="138">2022</text>
+            <text x="632" y="138">2024</text><text x="776" y="138">2026</text>
+          </g>
+          <!-- above lane 1 y=78, lane 2 y=40 ; below lane 1 y=172, lane 2 y=210 -->
+          <g stroke-width="1" stroke="#5b7387">
+            <line x1="40" y1="120" x2="40" y2="84"/>
+            <line x1="147" y1="120" x2="147" y2="160"/>
+            <line x1="260" y1="120" x2="260" y2="84"/>
+            <line x1="276" y1="120" x2="276" y2="198"/>
+            <line x1="301" y1="120" x2="301" y2="92"/><line x1="301" y1="92" x2="345" y2="46"/>
+            <line x1="308" y1="120" x2="308" y2="198"/>
+            <line x1="438" y1="120" x2="438" y2="84"/>
+            <line x1="618" y1="120" x2="618" y2="160"/>
+            <line x1="731" y1="120" x2="731" y2="84"/>
+            <line x1="812" y1="120" x2="812" y2="198"/>
+            <line x1="823" y1="120" x2="823" y2="92"/><line x1="823" y1="92" x2="850" y2="46"/>
+          </g>
+          <!-- dots: cyan = corporate/people, gold = funding, green = acquisition -->
+          <g stroke-width="2" fill="#102a43">
+            <circle cx="40"  cy="120" r="6" stroke="#8ecae6"/>
+            <circle cx="147" cy="120" r="6" stroke="#fbbf24"/>
+            <circle cx="260" cy="120" r="6" stroke="#8ecae6"/>
+            <circle cx="276" cy="120" r="6" stroke="#fbbf24"/>
+            <circle cx="301" cy="120" r="6" stroke="#8ecae6"/>
+            <circle cx="308" cy="120" r="6" stroke="#2dd4bf"/>
+            <circle cx="438" cy="120" r="7" stroke="#fbbf24"/>
+            <circle cx="438" cy="120" r="3" fill="#2dd4bf" stroke="none"/>
+            <circle cx="618" cy="120" r="6" stroke="#fbbf24"/>
+            <circle cx="731" cy="120" r="6" stroke="#2dd4bf"/>
+            <circle cx="812" cy="120" r="7" stroke="#fbbf24"/>
+            <circle cx="823" cy="120" r="6" stroke="#2dd4bf"/>
+          </g>
+          <text x="40" y="66" class="ttl">Founded as CSS</text><text x="40" y="80" class="dim">2001 · PKI consulting, Cleveland</text>
+          <text x="147" y="174" class="lbl" text-anchor="middle">Series A + B ~$9M</text><text x="147" y="188" class="dim" text-anchor="middle">2014 – 2016</text>
+          <text x="260" y="66" class="ttl" text-anchor="middle">Rebrand → Keyfactor</text><text x="260" y="80" class="dim" text-anchor="middle">2018-11-01</text>
+          <text x="271" y="212" class="lbl" text-anchor="end">$77M · Insight</text><text x="271" y="226" class="dim" text-anchor="end">2019-01-22</text>
+          <text x="345" y="28" class="lbl" text-anchor="middle">Jordan Rackie CEO</text><text x="345" y="42" class="dim" text-anchor="middle">May 2019 · founder → CSO</text>
+          <text x="308" y="212" class="lbl" dx="6">Redtrust (Spain)</text><text x="308" y="226" class="dim" dx="6">2019-07</text>
+          <text x="438" y="66" class="ttl" text-anchor="middle">$125M + PrimeKey merger</text><text x="438" y="80" class="dim" text-anchor="middle">2021-04 · EJBCA, SignServer</text>
+          <text x="618" y="174" class="lbl" text-anchor="middle">Sixth Street · ~$1.3B EV</text><text x="618" y="188" class="dim" text-anchor="middle">2023-10-24 · amount undisclosed</text>
+          <text x="731" y="66" class="ttl" text-anchor="middle">InfoSec Global + CipherInsights</text><text x="731" y="80" class="dim" text-anchor="middle">2025-05-13 · crypto discovery</text>
+          <text x="812" y="212" class="lbl" text-anchor="end" dx="-6">$1B+ · Summit Partners</text><text x="812" y="226" class="dim" text-anchor="end" dx="-6">2026-07-06</text>
+          <text x="858" y="28" class="lbl" text-anchor="end">Cofide (AI-agent identity)</text><text x="858" y="42" class="dim" text-anchor="end">2026-07 → closed by 09-10</text>
+        </svg>
+      </div>
+      <figcaption>Cyan: corporate and leadership · gold: funding · green: acquisition. Acquisition prices were never disclosed.</figcaption>
+    </figure>
+  </section>
+
+  <!-- 02 MONEY -->
+  <section>
+    <div class="sec-head"><span class="sec-num">02</span><h2>Money in, revenue out</h2></div>
+    <div class="cols">
+      <div class="card">
+        <h3>Disclosed funding rounds ($M, linear)</h3>
+        <svg width="400" height="210" viewBox="0 0 400 210" role="img" aria-label="Funding rounds bar chart">
+          <g class="lbl">
+            <text x="0" y="30">2014–16 A + B</text><text x="0" y="70">2019 Insight</text><text x="0" y="110">2021 Insight</text>
+            <text x="0" y="150">2023 Sixth St.</text><text x="0" y="190">2026 Summit</text>
+          </g>
+          <rect x="90" y="18" width="3"   height="18" fill="#fbbf24"/><text x="98"  y="31" class="num">9</text>
+          <rect x="90" y="58" width="22"  height="18" fill="#fbbf24"/><text x="117" y="71" class="num">77</text>
+          <rect x="90" y="98" width="36"  height="18" fill="#fbbf24"/><text x="131" y="111" class="num">125</text>
+          <text x="90" y="151" class="num">amount undisclosed · ~$1.3B EV</text>
+          <rect x="90" y="178" width="286" height="18" fill="#fbbf24"/><text x="370" y="191" class="num" text-anchor="end" fill="#0a1929" style="fill:#0a1929">1,000+</text>
+        </svg>
+        <p class="src">Insight and Sixth Street kept "significant ownership" after Summit's round. Round sizes are from press releases, each also reported by independent outlets (VentureBeat 2019; Dark Reading 2021; BankInfoSecurity 2023 and 2026) <span class="tag i">independent</span>. The A round was most likely in March 2014 and the B round ran to August 2016; a Keyfactor blog citing PitchBook gives 2018, against three other sources. An <a href="https://www.sec.gov/Archives/edgar/data/1462397/000094926517000002/">SEC filing</a> shows a further $2.5M of equity in March 2017, too small to draw here.</p>
+      </div>
+      <div class="card">
+        <h3>Annual recurring revenue ($M)</h3>
+        <svg width="400" height="210" viewBox="0 0 400 210" role="img" aria-label="ARR growth chart">
+          <g class="grid"><line x1="50" y1="180" x2="395" y2="180"/><line x1="50" y1="107" x2="395" y2="107"/><line x1="50" y1="35" x2="395" y2="35"/></g>
+          <g class="num" text-anchor="end"><text x="44" y="184">0</text><text x="44" y="111">100</text><text x="44" y="39">200</text></g>
+          <g class="num" text-anchor="middle"><text x="50" y="198">2019</text><text x="137" y="198">2021</text><text x="225" y="198">2023</text><text x="312" y="198">2025</text><text x="390" y="198">'27</text></g>
+          <polyline points="67,175 238,122 273,107 378,35" fill="none" stroke="#2dd4bf" stroke-width="2"/>
+          <g fill="#102a43" stroke="#2dd4bf" stroke-width="2">
+            <circle cx="67" cy="175" r="5"/><circle cx="238" cy="122" r="5"/><circle cx="273" cy="107" r="5"/><circle cx="378" cy="35" r="5"/>
+          </g>
+          <circle cx="330" cy="35" r="5" fill="none" stroke="#f87171" stroke-width="1.6" stroke-dasharray="2 2"/>
+          <text x="60" y="160" class="dim">~$7M (May 2019)</text>
+          <text x="232" y="112" class="dim" text-anchor="end">~$80M (Apr 2023)</text>
+          <text x="277" y="122" class="dim">$100M (Feb 2024)</text>
+          <text x="372" y="24" class="dim" text-anchor="end">$200M+ (Q3 2026)</text>
+          <text x="320" y="56" class="dim" text-anchor="end" style="fill:#f87171">May-2025 report, unsupported</text>
+        </svg>
+        <p class="src">The 2019 and 2023 figures are from Insight (an investor), and Feb 2024 and <a href="https://www.keyfactor.com/press-releases/keyfactor-exceeds-200-million-in-arr-as-global-demand-for-digital-trust-infrastructure-accelerates/">Q3 2026</a> from Keyfactor. One article gave $200M in May 2025 (red) without a source; Keyfactor's January 2026 statement that ARR had "nearly doubled" in under two years (from $100M, as read here) contradicts it. Customers: 500+ (2021) → 1,500+ (2023) → 2,500+ (2026) <span class="tag v">vendor claim</span>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 WHY IT MATTERS -->
+  <section>
+    <div class="sec-head"><span class="sec-num">03</span><h2>The problem Keyfactor sells against</h2></div>
+    <p class="sub">Certificates expire, and when one is missed the service goes dark. Shrinking lifetimes, machine sprawl and the post-quantum deadline make doing this by hand impractical.</p>
+    <div class="cols">
+      <div class="card">
+        <h3>Public TLS certificate lifetimes are collapsing</h3>
+        <svg width="400" height="230" viewBox="0 0 400 230" role="img" aria-label="Certificate lifetime falling from 398 to 47 days">
+          <line x1="40" y1="190" x2="390" y2="190" class="ax"/>
+          <!-- height = days * 0.4 -->
+          <rect x="60"  y="31"  width="56" height="159" fill="#5fa3d4"/>
+          <rect x="140" y="110" width="56" height="80"  fill="#5fa3d4"/>
+          <rect x="220" y="150" width="56" height="40"  fill="#5fa3d4"/>
+          <rect x="300" y="171" width="56" height="19"  fill="#f87171"/>
+          <g class="num" text-anchor="middle">
+            <text x="88" y="25">398 d</text><text x="168" y="104">200 d</text><text x="248" y="144">100 d</text><text x="328" y="165">47 d</text>
+          </g>
+          <g class="lbl" text-anchor="middle">
+            <text x="88" y="206">until 2026</text><text x="168" y="206">2026-03</text><text x="248" y="206">2027-03</text><text x="328" y="206">2029-03</text>
+          </g>
+          <g class="dim" text-anchor="middle">
+            <text x="88" y="222">~1 renewal/yr</text><text x="168" y="222">~2/yr</text><text x="248" y="222">~4/yr</text><text x="328" y="222">~8/yr</text>
+          </g>
+        </svg>
+        <p class="src"><a href="https://cabforum.org/2025/04/11/ballot-sc081v3-introduce-schedule-of-reducing-validity-and-data-reuse-periods/">CA/Browser Forum ballot SC-081v3</a>, passed April 2025 with no votes against. Renewals per year = 365 ÷ the lifetime. Keyfactor estimates 8–12 renewals per certificate per year and cites Gartner for 3–6 hours of manual effort per renewal <span class="tag v">vendor claim</span>.</p>
+      </div>
+      <div class="card">
+        <h3>The other pressures, and the claimed return</h3>
+        <ul class="tight">
+          <li><strong>Machine identities vastly outnumber people.</strong> A 2025 survey by the rival CyberArk found <a href="https://www.businesswire.com/news/home/20250423817886/en/">82 for every human</a>. Keyfactor repeats the figure without a source, and elsewhere says "50x+". <span class="tag v">vendor claim</span></li>
+          <li><strong>Outages are common.</strong> 86% of surveyed organisations had a certificate outage in the past year (Wakefield, 2025), with an average of 5 hours downtime (2024 survey). <span class="tag v">vendor claim</span></li>
+          <li><strong>Post-quantum migration.</strong> NIST <a href="https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf">deprecates RSA and ECC after 2030 and disallows them after 2035</a> (final report, October 2026). US federal high-value systems must move sooner: <a href="https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/">end of 2030 for key establishment, 2031 for signatures</a>. Keyfactor's CTO estimates 5–10 years to transition.</li>
+          <li><strong>What Keyfactor says it returns.</strong> A Forrester TEI study that Keyfactor commissioned reports 356% ROI over 3 years and a 95% drop in certificate incidents. <span class="tag v">vendor claim</span></li>
+        </ul>
+        <div class="callout"><span class="lbl">The pitch in one line</span>"If you manage certificates, you should be able to issue them too" (CEO Jordan Rackie, 2025). The point: one vendor for discovery, management, the CA itself, signing and crypto-agility.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 VALUE CHAIN -->
+  <section>
+    <div class="sec-head"><span class="sec-num">04</span><h2>Where each product sits in a certificate's life</h2></div>
+    <p class="sub">The value-add is the closed loop: nothing goes undiscovered, nothing expires unrenewed, and the algorithm can be swapped later. Each stage shows the Keyfactor products that cover it.</p>
+    <figure>
+      <div class="figbox">
+        <svg width="880" height="330" viewBox="0 0 880 330" role="img" aria-label="Certificate lifecycle loop with Keyfactor products">
+          <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8ecae6"/></marker></defs>
+          <!-- ring of 6 stages -->
+          <g>
+            <rect x="40"  y="30"  width="230" height="78" class="box"/>
+            <text x="155" y="54" class="ttl" text-anchor="middle">1 · Discover</text>
+            <text x="155" y="74" class="lbl" text-anchor="middle">AgileSec · CipherInsights</text>
+            <text x="155" y="92" class="dim" text-anchor="middle">code, hosts, HSMs, network → CBOM</text>
+
+            <rect x="325" y="30"  width="230" height="78" class="box"/>
+            <text x="440" y="54" class="ttl" text-anchor="middle">2 · Inventory &amp; policy</text>
+            <text x="440" y="74" class="lbl" text-anchor="middle">Keyfactor Command</text>
+            <text x="440" y="92" class="dim" text-anchor="middle">every cert, every CA, owners, alerts</text>
+
+            <rect x="610" y="30"  width="230" height="78" class="box"/>
+            <text x="725" y="54" class="ttl" text-anchor="middle">3 · Issue</text>
+            <text x="725" y="74" class="lbl" text-anchor="middle">EJBCA · or any CA via AnyCA Gateway</text>
+            <text x="725" y="92" class="dim" text-anchor="middle">ACME · SCEP · EST · CMP · REST</text>
+
+            <rect x="610" y="222" width="230" height="78" class="box"/>
+            <text x="725" y="246" class="ttl" text-anchor="middle">4 · Deploy</text>
+            <text x="725" y="266" class="lbl" text-anchor="middle">Universal Orchestrator · cert-manager</text>
+            <text x="725" y="284" class="dim" text-anchor="middle">F5, IIS, K8s, cloud, SSH, IoT agents</text>
+
+            <rect x="325" y="222" width="230" height="78" class="box"/>
+            <text x="440" y="246" class="ttl" text-anchor="middle">5 · Renew automatically</text>
+            <text x="440" y="266" class="lbl" text-anchor="middle">Command workflows · ACME/EST</text>
+            <text x="440" y="284" class="dim" text-anchor="middle">before expiry, no human in the loop</text>
+
+            <rect x="40"  y="222" width="230" height="78" class="box"/>
+            <text x="155" y="246" class="ttl" text-anchor="middle">6 · Revoke / replace algorithm</text>
+            <text x="155" y="266" class="lbl" text-anchor="middle">EJBCA OCSP/CRL · crypto-agility</text>
+            <text x="155" y="284" class="dim" text-anchor="middle">RSA/ECC → ML-DSA, ML-KEM (PQC)</text>
+          </g>
+          <g stroke="#8ecae6" stroke-width="1.8" fill="none" marker-end="url(#ar)">
+            <line x1="272" y1="69" x2="322" y2="69"/>
+            <line x1="557" y1="69" x2="607" y2="69"/>
+            <line x1="725" y1="110" x2="725" y2="219"/>
+            <line x1="608" y1="261" x2="558" y2="261"/>
+            <line x1="323" y1="261" x2="273" y2="261"/>
+            <line x1="155" y1="220" x2="155" y2="111"/>
+          </g>
+          <!-- centre: signing + crypto library -->
+          <rect x="280" y="130" width="320" height="70" rx="10" fill="#0f2236" stroke="#fbbf24" stroke-dasharray="4 3"/>
+          <text x="440" y="152" class="ttl" text-anchor="middle" style="fill:#fbbf24">Alongside: signing &amp; the crypto library</text>
+          <text x="440" y="171" class="lbl" text-anchor="middle">SignServer (on-prem) · Signum (SaaS code signing)</text>
+          <text x="440" y="189" class="dim" text-anchor="middle">Bouncy Castle: Keyfactor employs its developers</text>
+        </svg>
+      </div>
+      <figcaption>Keyfactor's claim is coverage of all six stages plus signing, and it is CA-agnostic: Command manages DigiCert, Sectigo, Entrust, Microsoft and ACME CAs as well as its own EJBCA.</figcaption>
+    </figure>
+  </section>
+
+  <!-- 05 ARCHITECTURE -->
+  <section>
+    <div class="sec-head"><span class="sec-num">05</span><h2>Product architecture</h2></div>
+    <p class="sub">Drawn from Keyfactor's public documentation (Command v26.2, EJBCA latest, AgileSec docs) and GitHub. The government edition of Command is <a href="https://www.fedramp.gov/marketplace/products/FR2335051964/">FedRAMP certified at Moderate</a> (May 2026). Command, EJBCA, Signum and AgileSec are offered as SaaS; Command, EJBCA, SignServer and AgileSec can be self-hosted.</p>
+    <figure>
+      <div class="figbox">
+        <svg width="880" height="470" viewBox="0 0 880 470" role="img" aria-label="Keyfactor product architecture">
+          <!-- SaaS band -->
+          <rect x="20" y="14" width="840" height="58" rx="10" fill="#0f2236" stroke="#5fa3d4" stroke-dasharray="5 4"/>
+          <text x="36" y="34" class="ttl">Keyfactor-hosted (SaaS)</text>
+          <text x="36" y="54" class="lbl">Command SaaS · EJBCA SaaS / Cloud (AWS, Azure Marketplace) · Signum + HSM · AgileSec SaaS · PQC Lab sandbox</text>
+          <text x="440" y="90" class="dim" text-anchor="middle">▲ outbound HTTPS 443 from the customer site</text>
+
+          <!-- Command -->
+          <rect x="20" y="100" width="500" height="150" rx="10" class="box"/>
+          <text x="36" y="122" class="ttl">Keyfactor Command: certificate lifecycle management</text>
+          <rect x="36" y="134" width="150" height="46" rx="6" class="box2"/><text x="111" y="153" class="lbl" text-anchor="middle">Web tier</text><text x="111" y="170" class="dim" text-anchor="middle">portal · REST API</text>
+          <rect x="196" y="134" width="150" height="46" rx="6" class="box2"/><text x="271" y="153" class="lbl" text-anchor="middle">App tier</text><text x="271" y="170" class="dim" text-anchor="middle">CA sync · workflow</text>
+          <rect x="356" y="134" width="150" height="46" rx="6" class="box2"/><text x="431" y="153" class="lbl" text-anchor="middle">Data &amp; identity</text><text x="431" y="170" class="dim" text-anchor="middle">MS SQL · AD/OIDC</text>
+          <text x="36" y="204" class="dim">Self-hosted on Windows/IIS or Kubernetes. Also covers SSH key discovery and policy,</text>
+          <text x="36" y="220" class="dim">and Command for IoT (device identity at manufacturing and in the field).</text>
+          <text x="36" y="238" class="dim">~75 public orchestrator and gateway extensions on GitHub.</text>
+
+          <!-- Connectors -->
+          <rect x="20" y="266" width="500" height="88" rx="10" class="box"/>
+          <text x="36" y="288" class="ttl">Connectors: how Command reaches the estate</text>
+          <text x="36" y="308" class="lbl">Universal Orchestrator (.NET; Win/Linux/container) · SSH orchestrator</text>
+          <text x="36" y="326" class="lbl">AnyCA Gateways → DigiCert, Sectigo, Entrust, ACME, Vault · MS CA connector</text>
+          <text x="36" y="344" class="lbl">cert-manager issuers for Command and EJBCA (Apache-2.0) · IoT C-Agent</text>
+
+          <!-- Endpoints -->
+          <rect x="20" y="370" width="500" height="80" rx="10" fill="#0f2236" stroke="rgba(94,163,212,.45)"/>
+          <text x="36" y="392" class="ttl">Where certificates live</text>
+          <text x="36" y="412" class="lbl">F5 · NetScaler · IIS · Java keystores · Kubernetes secrets · AWS / Azure / GCP</text>
+          <text x="36" y="430" class="lbl">HashiCorp Vault · firewalls · iDRAC/iLO · IP cameras · IoT devices · build servers</text>
+
+          <!-- Right column -->
+          <rect x="540" y="100" width="320" height="120" rx="10" class="box"/>
+          <text x="556" y="122" class="ttl">EJBCA: the CA itself (ex-PrimeKey)</text>
+          <text x="556" y="142" class="lbl">CA · RA · VA (OCSP / CRL)</text>
+          <text x="556" y="160" class="lbl">ACME · SCEP · EST · CMP · MSAE · REST</text>
+          <text x="556" y="178" class="lbl">HSMs over PKCS#11; cloud KMS key vaults</text>
+          <text x="556" y="196" class="dim">CE: LGPL-2.1 · Enterprise 9.3.3: NIAP PP-CA v2.1</text>
+          <text x="556" y="212" class="dim">RSA · ECDSA · EdDSA · ML-DSA · SLH-DSA</text>
+
+          <rect x="540" y="232" width="320" height="70" rx="10" class="box"/>
+          <text x="556" y="254" class="ttl">SignServer · Signum: signing</text>
+          <text x="556" y="274" class="lbl">code, document and timestamp signing</text>
+          <text x="556" y="292" class="dim">agents: Windows KSP · PKCS#11 · macOS</text>
+
+          <rect x="540" y="314" width="320" height="82" rx="10" class="box"/>
+          <text x="556" y="336" class="ttl">AgileSec: crypto discovery (ex-InfoSec)</text>
+          <text x="556" y="356" class="lbl">sensors: Git, artifacts, containers, HSM/KMS,</text>
+          <text x="556" y="372" class="lbl">network (CipherInsights) → Kafka → OpenSearch</text>
+          <text x="556" y="388" class="dim">output: CycloneDX 1.6 CBOM, PQC readiness</text>
+
+          <rect x="540" y="408" width="320" height="42" rx="10" fill="#0f2236" stroke="#fbbf24" stroke-dasharray="4 3"/>
+          <text x="556" y="426" class="lbl" style="fill:#fbbf24">Bouncy Castle (MIT; owned by a charity)</text>
+          <text x="556" y="442" class="dim">FIPS 140-3 #4743 · NIST PQC since Java 1.79</text>
+
+          <!-- links -->
+          <g stroke="#8ecae6" stroke-width="1.5" fill="none">
+            <line x1="270" y1="250" x2="270" y2="266"/>
+            <line x1="270" y1="354" x2="270" y2="370"/>
+            <line x1="520" y1="160" x2="540" y2="160"/>
+            <line x1="270" y1="72" x2="270" y2="100"/>
+            <line x1="700" y1="72" x2="700" y2="100"/>
+          </g>
+        </svg>
+      </div>
+      <figcaption>Bouncy Castle is shown as a dependency, not as a Keyfactor product. That EJBCA and SignServer use it internally is an inference from the shared Java team; no single page confirms it.</figcaption>
+    </figure>
+  </section>
+
+  <!-- 06 PATENTS -->
+  <section>
+    <div class="sec-head"><span class="sec-num">06</span><h2>The patent portfolio was mostly bought</h2></div>
+    <div class="cols">
+      <div class="card">
+        <h3>19 granted US patents, by origin</h3>
+        <svg width="400" height="150" viewBox="0 0 400 150" role="img" aria-label="Patents by origin stacked bar">
+          <!-- 19 granted, 20px each -->
+          <rect x="10" y="20" width="80"  height="34" fill="#8ecae6"/>
+          <rect x="90" y="20" width="220" height="34" fill="#2dd4bf"/>
+          <rect x="310" y="20" width="20" height="34" fill="#d4d4d8"/>
+          <rect x="330" y="20" width="60" height="34" fill="#fbbf24"/>
+          <g class="num" text-anchor="middle" style="fill:#0a1929">
+            <text x="50" y="42" style="fill:#0a1929">4</text><text x="200" y="42" style="fill:#0a1929">11</text><text x="320" y="42" style="fill:#0a1929">1</text><text x="360" y="42" style="fill:#0a1929">3</text>
+          </g>
+          <g class="lbl">
+            <rect x="10" y="74" width="12" height="12" fill="#8ecae6"/><text x="28" y="85">Keyfactor / CSS (organic)</text>
+            <rect x="210" y="74" width="12" height="12" fill="#2dd4bf"/><text x="228" y="85">InfoSec Global</text>
+            <rect x="10" y="98" width="12" height="12" fill="#d4d4d8"/><text x="28" y="109">PrimeKey</text>
+            <rect x="210" y="98" width="12" height="12" fill="#fbbf24"/><text x="228" y="109">CipherInsights line*</text>
+          </g>
+          <text x="10" y="136" class="dim">+ 2 pending applications · 5 old applications, probably abandoned</text>
+        </svg>
+        <p class="src">From USPTO Patent Public Search and the Assignment Center. *Keyfactor owns only a <strong>one-half interest</strong> in these 3. The <a href="https://assignmentcenter.uspto.gov/ipas/search/api/v3/public/download/patent/71650/0504">recorded deed</a> says the seller "owns an undivided, one-half interest". The other half appears to remain with iPivot, Corp.</p>
+      </div>
+      <div class="card">
+        <h3>What they cover</h3>
+        <div class="tbl-wrap"><table style="min-width:0">
+          <thead><tr><th>Theme</th><th class="mid">Grants</th><th>From</th></tr></thead>
+          <tbody>
+            <tr><td>ECC primitives &amp; side-channel defence</td><td class="mid">7</td><td>InfoSec Global</td></tr>
+            <tr><td>Crypto-agility</td><td class="mid">3</td><td>InfoSec Global</td></tr>
+            <tr><td>Passive crypto discovery (network)</td><td class="mid">3 + 1 pend.</td><td>CipherInsights</td></tr>
+            <tr><td>Remote CA management (cloud → on-prem CA)</td><td class="mid">2</td><td>Keyfactor</td></tr>
+            <tr><td>SCEP request validation</td><td class="mid">2</td><td>CSS</td></tr>
+            <tr><td>Post-quantum (isogeny key exchange)</td><td class="mid">1</td><td>InfoSec Global</td></tr>
+            <tr><td>HSM circuit-board cooling</td><td class="mid">1</td><td>PrimeKey</td></tr>
+            <tr><td>IoT chip-level personalization</td><td class="mid">1 pend.</td><td>Keyfactor</td></tr>
+            <tr><td>Code signing</td><td class="mid">0</td><td>none found</td></tr>
+          </tbody>
+        </table></div>
+        <p class="src">Most frequent inventors: Vladimir Soukharev (7, Keyfactor VP Cryptographic R&amp;D), Adrian Antipa (5), Basil Hess (5), Ted Shorter (4, CTO and co-founder).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 COMPETITION -->
+  <section>
+    <div class="sec-head"><span class="sec-num">07</span><h2>Competitive map</h2></div>
+    <p class="sub">Y = offers it · P = partial, a separate product of the same vendor, limited to its own platform, or protecting the keys while another product does the job · N = none found. Each letter links to its source; hover to read the supporting words. ° marks an N whose source shows what the vendor does offer, which cannot prove absence. Nothing here was tested hands-on.</p>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Vendor (owner)</th><th class="mid">CLM, multi-CA</th><th class="mid">Private CA</th><th class="mid">Public CA</th><th class="mid">Code signing</th><th class="mid">IoT</th><th class="mid">Crypto discovery / PQC</th><th class="mid">Open source</th></tr></thead>
+      <tbody>
+        <tr class="kf"><td><strong>Keyfactor</strong> (Insight, Sixth Street, Summit)</td><td class="y"><a href="https://www.keyfactor.com/products/command/" title="zero-touch automation for every certificate across any CA, cloud, and environment">Y</a></td><td class="y"><a href="https://www.keyfactor.com/products/ejbca-enterprise/" title="Powered by the most trusted and widely used open-source PKI, Keyfactor EJBCA Enterprise empowers teams to establish trust">Y</a></td><td class="n"><a href="https://ccadb.my.salesforce-sites.com/mozilla/IncludedCACertificateReportCSVFormat" title="Mozilla root list. Not an owner in the list (read 2026-12-23)">N</a></td><td class="y"><a href="https://www.keyfactor.com/products/signserver-enterprise/" title="security and application teams can digitally sign anything—code, software, firmware, AI, containers, or content">Y</a></td><td class="y"><a href="https://www.keyfactor.com/products/command-iot/" title="integrates with PKI to issue, manage, and automate IoT device certificates from manufacturing to end-of-life">Y</a></td><td class="y"><a href="https://www.keyfactor.com/press-releases/keyfactor-acquires-infosec-global-and-cipherinsights/" title="discover and inventory cryptographic assets with automated certificate lifecycle management">Y</a></td><td class="y"><a href="https://github.com/Keyfactor/ejbca-ce" title="EJBCA Community is licensed under the LGPL license">Y</a></td></tr>
+        <tr><td>Venafi (CyberArk → Palo Alto Networks, 2026)</td><td class="y"><a href="https://docs.paloaltonetworks.com/trust-protection-foundation/Docs/25.3/TopNav/Content/Discovery/cco-Discovery-importingCertsfromCA.php" title="all certificates issued by a specified CA are identified and then placed into the folders that you specify">Y</a></td><td class="y"><a href="https://www.paloaltonetworks.com/network-security/next-gen-trust-security" title="Replace legacy CA infrastructure with scalable SaaS PKI">Y</a></td><td class="n"><a href="https://ccadb.my.salesforce-sites.com/mozilla/IncludedCACertificateReportCSVFormat" title="Mozilla root list. Not an owner in the list (read 2026-12-23)">N</a></td><td class="y"><a href="https://github.com/Venafi/vsign" title="designed to secure the code signing process by using CyberArk Code Sign Manager">Y</a></td><td class="p"><a href="https://www.paloaltonetworks.com/network-security/iot-security" title="Seamlessly protect all devices across managed, unmanaged and IoT">P</a></td><td class="p"><a href="https://www.paloaltonetworks.com/network-security/next-gen-trust-security" title="Identify cryptographic dependencies and coordinate large-scale reissuance across public and private domains">P</a></td><td class="p"><a href="https://github.com/Venafi/vcert" title="VCert is licensed under the Apache License, Version 2.0">P</a></td></tr>
+        <tr><td>DigiCert (Clearlake, TA, Crosspoint)</td><td class="y"><a href="https://docs.digicert.com/en/trust-lifecycle-manager/connectors.html" title="Issue, import, and manage certificates from CAs outside of DigiCert® Private CA">Y</a></td><td class="y"><a href="https://www.digicert.com/private-ca" title="Build, operate, and scale private PKI across hybrid environments">Y</a></td><td class="y"><a href="https://ccadb.my.salesforce-sites.com/mozilla/IncludedCACertificateReportCSVFormat" title="Mozilla root list. Owner in the list: DigiCert">Y</a></td><td class="y"><a href="https://www.digicert.com/software-trust-manager" title="Govern software signing and release trust across every artifact, tool, and team">Y</a></td><td class="y"><a href="https://www.digicert.com/device-trust-manager" title="Keep every device trusted and compliant from manufacturing to retirement">Y</a></td><td class="y"><a href="https://www.digicert.com/post-quantum-cryptography" title="Discover cryptographic assets, prioritize risk, test PQC implementations, and manage migration at scale">Y</a></td><td class="p"><a href="https://github.com/digicert/trustcore" title="Previously a closed-source solution, it is now being open-sourced">P</a></td></tr>
+        <tr><td>Sectigo (GI Partners)</td><td class="y"><a href="https://www.sectigo.com/enterprise-solutions/certificate-manager" title="discovers, issues, renews and replaces every public and private certificate in one CA-agnostic platform">Y</a></td><td class="y"><a href="https://www.sectigo.com/enterprise-solutions/certificate-manager/private-pki" title="Private PKI provides a managed platform for issuing and managing privately trusted TLS/SSL certificates">Y</a></td><td class="y"><a href="https://ccadb.my.salesforce-sites.com/mozilla/IncludedCACertificateReportCSVFormat" title="Mozilla root list. Owner in the list: Sectigo">Y</a></td><td class="y"><a href="https://www.sectigo.com/ssl-certificates-tls/code-signing" title="Sectigo Code Signing certificates build user trust, protect against unauthorized modification">Y</a></td><td class="y"><a href="https://sectigo.com/enterprise-solutions/iot-security-identity-management" title="offering a single pane of glass for certificate issuance and management">Y</a></td><td class="p"><a href="https://www.sectigo.com/resource-library/sectigo-introduces-sectigo-quantum-ready-qspm" title="a cryptographic discovery and quantum readiness solution designed to help enterprises discover and map cryptographic assets">P</a></td><td class="p"><a href="https://github.com/sectigo/CTLogs" title="MIT license">P</a></td></tr>
+        <tr><td>AppViewX (Haveli)</td><td class="y"><a href="https://www.appviewx.com/avx-one/" title="Turn on seamless integrations across CAs, multi-cloud, AI providers, DevOps tools, and endpoints">Y</a></td><td class="y"><a href="https://www.appviewx.com/news/appviewx-post-quantum-readiness-tools-help-enterprises-future-proof-devops-and-secops-against-new-cryptographic-threats/" title="By modernizing internal PKI with AppViewX PKI">Y</a></td><td class="n"><a href="https://ccadb.my.salesforce-sites.com/mozilla/IncludedCACertificateReportCSVFormat" title="Mozilla root list. Not an owner in the list (read 2026-12-23)">N</a></td><td class="y"><a href="https://www.appviewx.com/avx-one/" title="Give security and DevOps teams full visibility and control of code signing operations">Y</a></td><td class="y"><a href="https://www.appviewx.com/solutions/iot/" title="Weave security into your IoT fabric with digital identity management">Y</a></td><td class="y"><a href="https://www.appviewx.com/news/appviewx-post-quantum-readiness-tools-help-enterprises-future-proof-devops-and-secops-against-new-cryptographic-threats/" title="By scanning code, dependencies, configurations and certificates in enterprise environments, the PQC Assessment Tool provides visibility and an inventory of crypto assets">Y</a></td><td class="p"><a href="https://github.com/AppViewX/appviewx-signer" title="Apache-2.0 license">P</a></td></tr>
+        <tr><td>Entrust (public CA sold to Sectigo, 2025)</td><td class="y"><a href="https://www.entrust.com/products/pki/certificate-hub" title="Manage certificate lifecycles across multiple CAs and hybrid environments from a single control point">Y</a></td><td class="y"><a href="https://www.entrust.com/products/cryptographic-security-platform" title="Operate private PKI and automate certificate discovery, issuance, deployment, renewal, and revocation">Y</a></td><td class="n"><a href="https://ccadb.my.salesforce-sites.com/mozilla/IncludedCACertificateReportCSVFormat" title="Mozilla root list. Not an owner in the list (read 2026-12-23)">N</a></td><td class="p"><a href="https://www.entrust.com/resources/learn/what-is-code-signing" title="As a code signing solutions provider, Entrust can help you implement efficient, high assurance code signing solutions">P</a></td><td class="y"><a href="https://www.entrust.com/products/pki/iot-security" title="software platform assigns unique digital identities to connected">Y</a></td><td class="y"><a href="https://www.entrust.com/products/cryptographic-security-platform" title="Inventory cryptographic assets, import and export CBOMs, apply policy frameworks">Y</a></td><td class="p"><a href="https://github.com/EntrustCorporation/cagw-vault-plugin" title="Apache-2.0 license">P</a></td></tr>
+        <tr><td>GlobalSign (GMO)</td><td class="y"><a href="https://docs.globalsign.com/solutions/services/clm/lifecyclex/lifecyclex-faqs" title="digital certificates issued by Public CAs, Microsoft CAs and EJBCA Open Source CAs">Y</a></td><td class="y"><a href="https://www.globalsign.com/en/custom-ca-private-pki" title="Certificates can be issued from branded public intermediates, dedicated private hierarchies, or GlobalSign&#x27;s shared public CAs">Y</a></td><td class="y"><a href="https://ccadb.my.salesforce-sites.com/mozilla/IncludedCACertificateReportCSVFormat" title="Mozilla root list. Owner in the list: GlobalSign nv-sa">Y</a></td><td class="y"><a href="https://www.globalsign.com/en/code-signing-certificate" title="A code signing certificate is a digital certificate used to sign software, scripts, or executables">Y</a></td><td class="y"><a href="https://www.globalsign.com/en/internet-of-things" title="Edge Enroll - IoT Identity Platform">Y</a></td><td class="p"><a href="https://www.cityam.com/?p=2486587" title="advancing its certificate issuance platforms to support post-quantum algorithms such as ML-DSA">P</a></td><td class="p"><a href="https://github.com/globalsign/est" title="An implementation of the Enrollment over Secure Transport (EST) certificate enrollment protocol">P</a></td></tr>
+        <tr><td>HashiCorp Vault PKI (IBM)</td><td class="p"><a href="https://www.hashicorp.com/en/blog/modernize-pki-improve-crypto-agility-and-prepare-for-post-quantum-readiness" title="Vault now supports certificate issuance via ACME fully with Public CAs.">P</a></td><td class="y"><a href="https://developer.hashicorp.com/vault/docs/secrets/pki" title="The PKI secrets engine generates dynamic X.509 certificates">Y</a></td><td class="n"><a href="https://ccadb.my.salesforce-sites.com/mozilla/IncludedCACertificateReportCSVFormat" title="Mozilla root list. Not an owner in the list (read 2026-12-23)">N</a></td><td class="p"><a href="https://developer.hashicorp.com/vault/docs/secrets/transit" title="The transit secrets engine can also sign and verify data">P</a></td><td class="n sc"><a href="https://developer.hashicorp.com/vault/docs/what-is-vault" title="Vault provides centralized, well-audited privileged access and secret management for mission-critical data">N</a></td><td class="n"><a href="https://www.hashicorp.com/en/blog/preparing-for-the-post-quantum-era-discover-and-prioritize-now" title="Rather than serving as a cryptographic discovery platform, Vault helps organizations operationalize the next phase">N</a></td><td class="p"><a href="https://github.com/hashicorp/vault/blob/main/LICENSE" title="For binding interpretive guidance on using IBM Corp products under the Business Source License, please visit our FAQ">P</a></td></tr>
+        <tr><td>Smallstep</td><td class="p"><a href="https://smallstep.com/docs/registration-authorities/" title="certificate requests are passed to your existing PKI infrastructure to sign and catalog">P</a></td><td class="y"><a href="https://github.com/smallstep/certificates" title="A private certificate authority (X.509 &amp; SSH) &amp; ACME server for secure automated certificate management">Y</a></td><td class="n"><a href="https://ccadb.my.salesforce-sites.com/mozilla/IncludedCACertificateReportCSVFormat" title="Mozilla root list. Not an owner in the list (read 2026-12-23)">N</a></td><td class="n sc"><a href="https://hub.docker.com/r/smallstep/step-ca" title="step-ca uses sigstore/cosign for signing and verifying containers">N</a></td><td class="y"><a href="https://smallstep.com/platform/" title="Comprehensive platform for device trust">Y</a></td><td class="n sc"><a href="https://smallstep.com/pricing/" title="Platform includes: ACME Device Attestation SSH Certificate based Wi-Fi VPN &amp; ZTNA Workload identity Certificate Authority">N</a></td><td class="y"><a href="https://smallstep.com/docs/step-ca/" title="While we think step-ca is the best open source, online Certificate Authority on the internet">Y</a></td></tr>
+        <tr><td>AWS Private CA / ACM</td><td class="p"><a href="https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html" title="either by issuing them directly with ACM or by importing third-party certificates into the ACM management system">P</a></td><td class="y"><a href="https://docs.aws.amazon.com/privateca/latest/userguide/PcaWelcome.html" title="AWS Private CA enables creation of private certificate authority (CA) hierarchies, including root and subordinate CAs">Y</a></td><td class="y"><a href="https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html" title="You can also export both public certificates issued as exportable and certificates signed by AWS Private CA to use anywhere">Y</a></td><td class="p"><a href="https://docs.aws.amazon.com/signer/latest/developerguide/Welcome.html" title="AWS Signer is a fully managed code-signing service to ensure the trust and integrity of your code">P</a></td><td class="p"><a href="https://aws.amazon.com/private-ca/features/" title="you can support identities for computers, web services, containers, users, IoT devices, and more">P</a></td><td class="p"><a href="https://aws.amazon.com/blogs/security/automating-post-quantum-cryptography-readiness-using-aws-config/" title="an automated tool that inventories your Application Load Balancer (ALB), Network Load Balancer (NLB), and Amazon API Gateway endpoints">P</a></td><td class="p"><a href="https://github.com/aws/aws-lc" title="AWS-LC is a general-purpose cryptographic library maintained by the AWS Cryptography team">P</a></td></tr>
+        <tr><td>Google Cloud CAS</td><td class="p"><a href="https://cloud.google.com/certificate-manager/docs/overview" title="You can use certificates issued by third-party CAs, or CAs you trust, or your own self-signed certificates">P</a></td><td class="y"><a href="https://cloud.google.com/certificate-authority-service/docs/ca-service-overview" title="simplify and automate the deployment, management, and security of private certificate authorities">Y</a></td><td class="y"><a href="https://cloud.google.com/certificate-manager/docs/public-ca" title="Public CA lets you directly and programmatically request publicly trusted TLS certificates">Y</a></td><td class="p"><a href="https://cloud.google.com/binary-authorization/docs/overview" title="Before an image can be deployed, any required signers must create an attestation">P</a></td><td class="p"><a href="https://cloud.google.com/certificate-authority-service/docs/ca-service-overview" title="IoT and mobile device identity: Client authentication certificates used as device identity and authentication">P</a></td><td class="p"><a href="https://docs.cloud.google.com/kms/docs/view-pqc-insights" title="The PQC insights chart helps you identify and inventory classical asymmetric keys">P</a></td><td class="p"><a href="https://github.com/google/tink" title="open source library that provides cryptographic APIs">P</a></td></tr>
+        <tr><td>Microsoft ADCS / Cloud PKI</td><td class="p"><a href="https://learn.microsoft.com/en-us/azure/key-vault/certificates/create-certificate" title="Key Vault also partners with certain issuer providers to simplify the creation of certificates">P</a></td><td class="y"><a href="https://learn.microsoft.com/en-us/windows-server/identity/ad-cs/active-directory-certificate-services-overview" title="is a Windows Server role for issuing and managing public key infrastructure (PKI) certificates">Y</a></td><td class="p"><a href="https://ccadb.my.salesforce-sites.com/mozilla/IncludedCACertificateReportCSVFormat" title="Mozilla root list. Owner in the list: Microsoft Corporation, but ADCS and Cloud PKI issue no public certificates">P</a></td><td class="p"><a href="https://learn.microsoft.com/en-us/azure/artifact-signing/overview" title="Artifact Signing is a Microsoft fully managed, end-to-end signing solution">P</a></td><td class="p"><a href="https://learn.microsoft.com/en-us/intune/cloud-pki/" title="Use Microsoft Cloud PKI to issue certificates for Intune-managed devices">P</a></td><td class="p"><a href="https://learn.microsoft.com/en-us/defender-vulnerability-management/tvm-certificate-inventory" title="See how many certificates have expired or are due to expire in the next 30, 60 or 90 days">P</a></td><td class="p"><a href="https://github.com/microsoft/SymCrypt" title="Core cryptographic library for Windows, Azure Linux and other products">P</a></td></tr>
+        <tr><td>Fortanix</td><td class="n sc"><a href="https://support.fortanix.com/docs/fortanix-dsm-with-sectigo-ca-for-secure-certificate-generation.md" title="This article describes how to integrate Fortanix-Data-Security-Manager (DSM) with Sectigo for code signing">N</a></td><td class="p"><a href="https://support.fortanix.com/docs/fortanix-dsm-with-microsoft-pki.md" title="This article describes the steps to integrate Microsoft Active Directory Certificate Services (AD CS) with">P</a></td><td class="n"><a href="https://ccadb.my.salesforce-sites.com/mozilla/IncludedCACertificateReportCSVFormat" title="Mozilla root list. Not an owner in the list (read 2026-12-23)">N</a></td><td class="p"><a href="https://www.fortanix.com/solutions/use-case/secure-your-code-signing-process" title="Developers need centralized and simple access to keys for code signing">P</a></td><td class="n sc"><a href="https://www.fortanix.com/platform/data-security-manager" title="Multicloud Key Management Post Quantum Cryptography HSM Modernization Regulatory Compliance Secrets Management Code Signing">N</a></td><td class="y"><a href="https://www.fortanix.com/platform/key-insight" title="automatically scans your on-prem and multicloud environments to catalog every existing encryption key and data service">Y</a></td><td class="p"><a href="https://github.com/fortanix/sdkms-plugin-library" title="SDKMS offers &quot;plugins&quot; to allow them to run custom code securely inside enclaves">P</a></td></tr>
+        <tr><td>SandboxAQ (AQtive Guard)</td><td class="n sc"><a href="https://www.sandboxaq.com/solutions/aqtive-guard" title="Confidently orchestrate safe key rotations, algorithm replacements, and PQC migrations without breaking production">N</a></td><td class="n sc"><a href="https://www.sandboxaq.com/solutions/aqtive-guard" title="Complete cryptographic inventory, vulnerability detection, and PQC migration planning">N</a></td><td class="n"><a href="https://ccadb.my.salesforce-sites.com/mozilla/IncludedCACertificateReportCSVFormat" title="Mozilla root list. Not an owner in the list (read 2026-12-23)">N</a></td><td class="n sc"><a href="https://www.sandboxaq.com/solutions/aqtive-guard" title="Complete cryptographic inventory, vulnerability detection, and PQC migration planning">N</a></td><td class="n sc"><a href="https://www.sandboxaq.com/solutions/aqtive-guard" title="Complete cryptographic inventory, vulnerability detection, and PQC migration planning">N</a></td><td class="y"><a href="https://www.sandboxaq.com/solutions/aqtive-guard" title="AQtive Guard helps you discover where your cryptography lives, assess your risk and transition to the new post-quantum standards">Y</a></td><td class="p"><a href="https://github.com/sandbox-quantum/sandwich" title="open-source library that provides a simple unified API for developers to use (multiple) cryptographic libraries">P</a></td></tr>
+        <tr><td>IBM Quantum Safe (Guardium)</td><td class="n sc"><a href="https://www.ibm.com/products/guardium-cryptography-manager" title="orchestrate cryptographic lifecycles and introduce quantum-safe protection while establishing crypto-agility">N</a></td><td class="n sc"><a href="https://www.ibm.com/products/guardium-cryptography-manager" title="Discover cryptography across IT operations and code">N</a></td><td class="n"><a href="https://ccadb.my.salesforce-sites.com/mozilla/IncludedCACertificateReportCSVFormat" title="Mozilla root list. Not an owner in the list (read 2026-12-23)">N</a></td><td class="n sc"><a href="https://www.ibm.com/products/guardium-cryptography-manager" title="Discover cryptography across IT operations and code">N</a></td><td class="n sc"><a href="https://www.ibm.com/products/guardium-cryptography-manager" title="Discover cryptography across IT operations and code">N</a></td><td class="y"><a href="https://www.ibm.com/products/guardium-cryptography-manager" title="automated cryptographic discovery within its DevSecOps pipeline, created Cryptography Bills of Materials (CBOMs)">Y</a></td><td class="p"><a href="https://github.com/cbomkit/cbomkit" title="Each scan writes a Cryptography Bill of Materials (CBOM) in CycloneDX JSON">P</a></td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout"><span class="lbl">Reading the map</span>Keyfactor and DigiCert have the most Y cells, six each. Keyfactor's gap is that <strong>it runs no public CA</strong>, which DigiCert, Sectigo and GlobalSign bundle with their certificate-management products. Its edge is open source: only Keyfactor and Smallstep offer an open-source CA. The missing public CA matters more as 47-day lifetimes arrive. Consolidation (Venafi → CyberArk → Palo Alto Networks; HashiCorp → IBM; Entrust's public CA → Sectigo) leaves Keyfactor, in this research's analysis, the largest remaining independent PKI-plus-CLM <em>pure play</em>. Public CA cells follow <a href="https://ccadb.my.salesforce-sites.com/mozilla/IncludedCACertificateReportCSVFormat" style="color:var(--accent)">Mozilla's list of trusted roots</a>; Microsoft is on it but gets a P, because its listed products issue no public certificates. The evidence file explains each changed cell.</div>
+  </section>
+
+  <!-- 08 EVALUATIONS -->
+  <section>
+    <div class="sec-head"><span class="sec-num">08</span><h2>What independent evaluators say</h2></div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Evaluator · report</th><th>Date</th><th>Keyfactor</th><th>Evidence</th></tr></thead>
+      <tbody>
+        <tr><td>ABI Research · Enterprise PKI Vendors Competitive Ranking</td><td>Nov 2025</td><td><strong>#1 of 11</strong>, Market Leader (ahead of Entrust and DigiCert)</td><td><span class="tag i">independent</span> analyst's own release</td></tr>
+        <tr><td>G2 · Grid for Certificate Lifecycle Management</td><td>Summer 2026</td><td><strong>Leader</strong> (Command and EJBCA); Command #2 by G2 score (69), behind Sectigo (96)</td><td><span class="tag i">independent</span> G2 report PDF</td></tr>
+        <tr><td>Gartner Peer Insights</td><td>late 2026</td><td>Unconfirmed: search extracts show 4.6 / 5 (44 ratings) and 4.8 (35); no Customers' Choice found</td><td>not verified; the site refuses automated reading</td></tr>
+        <tr><td>Frost &amp; Sullivan · Frost Radar PKI-as-a-Service</td><td>Oct 2024</td><td>#1 on Growth and Innovation</td><td><span class="tag v">vendor claim</span> Keyfactor's own release</td></tr>
+        <tr><td>KuppingerCole · Non-Human Identity Management</td><td>Nov 2025</td><td><strong>Not rated</strong> (AppViewX, CyberArk, HashiCorp lead)</td><td><span class="tag i">independent</span></td></tr>
+        <tr><td>KuppingerCole · Enterprise Secrets Management</td><td>Dec 2026</td><td>Vendor to Watch (not rated)</td><td><span class="tag i">independent</span></td></tr>
+        <tr><td>Gartner Magic Quadrant · Forrester Wave · IDC MarketScape CLM 2026</td><td>—</td><td>No MQ exists; no Wave found; MarketScape inclusion not found</td><td>not found</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <!-- 09 PEOPLE -->
+  <section>
+    <div class="sec-head"><span class="sec-num">09</span><h2>People</h2></div>
+    <div class="cols">
+      <div class="card">
+        <h3>Founders and CEOs</h3>
+        <ul class="tight">
+          <li><strong>Kevin von Keyserling</strong>: co-founder; CEO 2001 – May 2019, then Chief Strategy Officer. No longer on the leadership page; the date he left was not found.</li>
+          <li><strong>Ted Shorter</strong>: co-founder and still CTO. Named inventor on 4 patents.</li>
+          <li><strong>Jordan Rackie</strong>: CEO since May 2019, formerly at Tricentis and QASymphony. ARR grew from ~$7M to $200M+ under him.</li>
+          <li><strong>Tomas Gustavsson</strong>: Chief PKI Officer, from PrimeKey (EJBCA).</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Team size</h3>
+        <div class="tbl-wrap"><table style="min-width:0">
+          <thead><tr><th>When</th><th class="mid">Headcount</th><th>Source</th></tr></thead>
+          <tbody>
+            <tr><td>Oct 2023</td><td class="mid">412</td><td>IT-Harvest via BankInfoSecurity</td></tr>
+            <tr><td>Jan 2026</td><td class="mid">540+</td><td>Keyfactor (12 countries)</td></tr>
+            <tr><td>Jul 2026</td><td class="mid">566</td><td>BankInfoSecurity</td></tr>
+            <tr><td>Dec 2026</td><td class="mid">619</td><td>LinkedIn, public page</td></tr>
+          </tbody>
+        </table></div>
+        <p class="src">About 60% of staff were in the US and more than 25% in Sweden (2023). Offices in Ohio, Atlanta, San Mateo, Toronto, Melbourne, Solna, Aachen, Zurich, Barcelona and Madrid.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong style="color:var(--body)">Source of truth.</strong> This page presents the research visually. Every figure is drawn from
+    <span class="kbd">memory/research-keyfactor.md</span> (req&nbsp;#4280, tightened by #4282), which carries the source URL, date and source class for each fact,
+    the conflicts between sources and the not-found list. If the two disagree, the research file wins and this page is corrected to match.
+    Public web sources only, retrieved 2026-12-22/23.</p>
+    <p style="margin-top:10px">Design language: <span class="kbd">memory/html-doc-design.md</span>, the deep-navy blueprint shared by the Darwin HTML docs.</p>
+  </footer>
+
+</div>
+</body>
+</html>
